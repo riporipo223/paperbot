@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.base.json",
+  "include": [
+    "packages/*/src/**/*.ts",
+    "packages/*/src/**/*.tsx",
+    "apps/*/src/**/*.ts",
+    "apps/*/src/**/*.tsx",
+    "scripts/**/*.ts",
+    "*.config.ts",
+    ".lint-probes/**/*.ts",
+    ".lint-probes/**/*.tsx"
+  ],
+  "exclude": ["**/node_modules/**", "**/dist/**", "scripts/__tests__/fixtures/**"]
+}

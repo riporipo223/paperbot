@@ -1,0 +1,1 @@
+await rpc.call('simulateTransaction', [tx]);

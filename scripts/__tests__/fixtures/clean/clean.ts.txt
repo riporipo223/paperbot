@@ -1,0 +1,2 @@
+export const amount = 1_000n;
+export const label = "simulation only";

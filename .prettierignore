@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+pnpm-lock.yaml
+# Specification docs are hand-formatted (wide tables); reflowing them adds noise without value.
+docs
+build
+*.md
+scripts/__tests__/fixtures
+.lint-probes

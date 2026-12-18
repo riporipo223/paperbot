@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+# never commit key material (docs/21 §2)
+*.keypair.json
+id.json
+**/wallet*.json
+.DS_Store
+.lint-probes/
+# safety scanner fixture (intentionally named like a keypair file; contains no key material)
+!scripts/__tests__/fixtures/banned/id.json

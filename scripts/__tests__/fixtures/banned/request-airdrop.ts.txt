@@ -1,0 +1,1 @@
+await rpc.requestAirdrop(address, 1n);
