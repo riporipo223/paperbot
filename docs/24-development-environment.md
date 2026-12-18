@@ -33,7 +33,8 @@ Phase 00 fills this table from the actual lockfile. Later upgrades update it.
 | @types/node | 26.6.12 | 00 |
 | simple-git-hooks / lint-staged | 2.14.0 / 17.7.0 | 00 |
 | postgres (Docker image) | 18.7 | 00 |
-| GitHub Actions | checkout@v7, setup-node@v7, pnpm/action-setup@v6, gitleaks-action@v3 | 00 |
+| GitHub Actions | checkout@v7, setup-node@v7, pnpm/action-setup@v6 | 00 |
+| gitleaks CLI (CI, checksum-pinned) | 8.30.1 | 00 |
 | dependency-cruiser | 18.9.1 | 00 |
 | zod | TBD | 01 |
 | decimal.js | TBD | 01 |

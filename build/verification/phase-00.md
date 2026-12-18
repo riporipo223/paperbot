@@ -41,7 +41,8 @@
 9. **Postgres image 18.7** (docs require 16+). The volume mounts `/var/lib/postgresql`, as Postgres 18 images expect.
 10. **Safety scanner allowlist**: `scripts/check-safety.ts` and its test, and `scripts/__tests__/eslint-rules.test.ts`, because they spell out the banned patterns by design. Fixtures under `scripts/__tests__/fixtures/` are excluded. `.gitignore` un-ignores the `id.json` fixture, which contains only `{}`.
 11. **Docker daemon unavailable here.** `docker compose config` validates; `pnpm dev:db` could not be started. It is first exercised by integration tests in CI (Phase 02).
-12. **Git hooks (optional task 00.10) added**: pre-commit runs lint-staged (Prettier + ESLint on staged files); pre-push runs typecheck + tests. gitleaks runs in CI only.
+12. **gitleaks runs as the pinned CLI, not gitleaks-action.** The action scans `<first PR commit>^..HEAD`, which git rejects when the branch starts at a root commit (first CI run failed this way, with no leaks found). The CLI scans the whole history: 17 commits, no leaks, locally and in CI.
+13. **Git hooks (optional task 00.10) added**: pre-commit runs lint-staged (Prettier + ESLint on staged files); pre-push runs typecheck + tests. gitleaks runs in CI only.
 
 ## Pinned versions
 
