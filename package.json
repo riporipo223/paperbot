@@ -11,12 +11,13 @@
     "typecheck": "tsc -p tsconfig.json",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "lint": "eslint .",
+    "lint": "eslint . && depcruise apps packages scripts --config .dependency-cruiser.cjs",
     "check:safety": "node scripts/check-safety.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@types/node": "26.6.12",
+    "dependency-cruiser": "18.9.1",
     "eslint": "10.17.0",
     "globals": "17.15.0",
     "prettier": "3.10.3",
