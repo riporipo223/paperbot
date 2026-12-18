@@ -12,7 +12,7 @@
 | Tool | Version policy | Purpose |
 |---|---|---|
 | Node.js | Active LTS, pinned in `.nvmrc` (Phase 00 records the exact version) | Runtime |
-| pnpm | Pinned via `packageManager` field in root `package.json` (corepack) | Package manager |
+| pnpm | Pinned via `packageManager` in root `package.json`. Node 25+ no longer bundles corepack: install with `npm i -g pnpm@<pinned>` locally; CI uses `pnpm/action-setup` | Package manager |
 | Docker + Docker Compose | Current stable | Local Postgres, Testcontainers, engine image |
 | Git | ≥ 2.40 | VCS |
 | gitleaks (optional locally, required in CI) | Current stable | Secret scanning |
@@ -24,13 +24,17 @@ Phase 00 fills this table from the actual lockfile. Later upgrades update it.
 
 | Package | Version | Pinned in phase |
 |---|---|---|
-| node | TBD | 00 |
-| pnpm | TBD | 00 |
-| typescript | TBD | 00 |
-| vitest | TBD | 00 |
-| eslint / typescript-eslint | TBD | 00 |
-| prettier | TBD | 00 |
-| dependency-cruiser | TBD | 00 |
+| node | 26.15.1 (active LTS; `.nvmrc`) | 00 |
+| pnpm | 10.34.10 (`packageManager`) | 00 |
+| typescript | 6.0.3 (7.x not yet supported by typescript-eslint) | 00 |
+| vitest | 5.1.2 | 00 |
+| eslint / @eslint/js / typescript-eslint / globals | 10.17.0 / 10.0.1 / 8.76.0 / 17.15.0 | 00 |
+| prettier | 3.10.3 | 00 |
+| @types/node | 26.6.12 | 00 |
+| simple-git-hooks / lint-staged | 2.14.0 / 17.7.0 | 00 |
+| postgres (Docker image) | 18.7 | 00 |
+| GitHub Actions | checkout@v7, setup-node@v7, pnpm/action-setup@v6, gitleaks-action@v3 | 00 |
+| dependency-cruiser | 18.9.1 | 00 |
 | zod | TBD | 01 |
 | decimal.js | TBD | 01 |
 | pino | TBD | 01 |
@@ -122,7 +126,7 @@ SESSION_SECRET=                     # ≥ 32 random bytes
 ## 7. CI (GitHub Actions)
 
 `.github/workflows/ci.yml`:
-1. Checkout, setup Node (from `.nvmrc`), pnpm via corepack, cache the pnpm store.
+1. Checkout, set up pnpm (`pnpm/action-setup`, version from `packageManager`) and Node (from `.nvmrc`), cache the pnpm store.
 2. `pnpm install --frozen-lockfile`
 3. `pnpm format:check && pnpm lint && pnpm typecheck`
 4. `pnpm check:safety`
@@ -136,4 +140,4 @@ Nightly workflow: mutation tests, full chaos suite, perf smoke.
 
 ## 8. Claude Code on the web / remote sessions
 
-For AI coding agents in ephemeral containers: a SessionStart hook (optional, Phase 00) runs `corepack enable && pnpm install --frozen-lockfile` so tests and linters work at session start. Testcontainers requires Docker. If Docker is unavailable in the agent environment, run integration tests in CI and record that in the phase verification notes. Unit, contract and in-memory scenario tests must pass without Docker.
+For AI coding agents in ephemeral containers: a SessionStart hook (optional, Phase 00) runs `npm i -g pnpm@<pinned> && pnpm install --frozen-lockfile` so tests and linters work at session start. Testcontainers requires Docker. If Docker is unavailable in the agent environment, run integration tests in CI and record that in the phase verification notes. Unit, contract and in-memory scenario tests must pass without Docker.

@@ -41,7 +41,8 @@ pnpm-workspace.yaml
 tsconfig.base.json               # strict flags from 04 §4
 eslint.config.js                 # typescript-eslint strict-type-checked + custom restrictions (see Task 00.4)
 .dependency-cruiser.cjs          # rules from 04 §6 (initial subset)
-vitest.workspace.ts
+vitest.config.ts                 # (was vitest.workspace.ts; Vitest 5 uses a root config)
+vitest.integration.config.ts
 docker-compose.yml
 packages/core/{package.json,tsconfig.json,src/index.ts,src/__tests__/smoke.test.ts}
 packages/config/{...same...}
@@ -78,7 +79,7 @@ None.
 
 **Task 00.2: TypeScript strict config**
 - Test first: add a type-level test file `packages/core/src/__tests__/strict.test-d.ts` using `expectTypeOf` (vitest), which relies on `noUncheckedIndexedAccess` (e.g. array index is `T | undefined`).
-- Implement: `tsconfig.base.json` with the strict flags from [04](../docs/04-technical-spec.md) §4 and project references. `pnpm typecheck` = `tsc -b`.
+- Implement: `tsconfig.base.json` with the strict flags from [04](../docs/04-technical-spec.md) §4 . `pnpm typecheck` = `tsc -p tsconfig.json` (one root program; project references deferred until a build step needs emit, see verification note).
 - Done when: `pnpm typecheck` passes and the type test passes.
 
 **Task 00.3: Prettier + EditorConfig**

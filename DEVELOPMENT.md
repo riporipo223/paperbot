@@ -1,10 +1,10 @@
 # Development
 
-> The tooling described here is created in **Phase 00**. Until then this file describes the target setup. Authoritative detail: [docs/24-development-environment.md](docs/24-development-environment.md).
+> Phase 00 tooling is in place. Commands for later phases appear as those phases land. Authoritative detail: [docs/24-development-environment.md](docs/24-development-environment.md).
 
 ## Prerequisites
 
-- Node.js active LTS (exact version in `.nvmrc`), with corepack enabled
+- Node.js active LTS (exact version in `.nvmrc`, currently 26.x)
 - pnpm (version pinned in `package.json` → `packageManager`)
 - Docker + Docker Compose (local Postgres, Testcontainers)
 - Optional: gitleaks
@@ -12,7 +12,7 @@
 ## First-time setup
 
 ```bash
-corepack enable
+npm i -g pnpm@10.34.10             # version from package.json "packageManager" (Node 26 has no corepack)
 pnpm install
 cp .env.example .env.local          # fill in values; NEVER add private keys or seed phrases
 pnpm dev:db                         # start local Postgres

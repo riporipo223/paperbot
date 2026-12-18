@@ -42,7 +42,7 @@ The schema is identical in all cases. Only the connection string changes.
 ## 4. Container image
 
 `apps/engine/Dockerfile` (multi-stage):
-1. `node:<lts>-slim` builder: `corepack enable`, `pnpm install --frozen-lockfile`, `pnpm --filter @paperbot/engine... build` (tsc) → `pnpm deploy --prod` into `/out`.
+1. `node:<lts>-slim` builder: install pinned pnpm (`npm i -g pnpm@<pinned>`), `pnpm install --frozen-lockfile`, `pnpm --filter @paperbot/engine... build` (tsc) → `pnpm deploy --prod` into `/out`.
 2. Runtime `node:<lts>-slim`: non-root user, `COPY /out`, `ENV NODE_ENV=production`, `HEALTHCHECK` hitting `/health`, `CMD ["node","dist/main.js"]`.
 - No secrets baked into the image. No `.env` copied. Labels: git SHA, build date.
 - The image runs `check:safety` at build time (fails the build if banned patterns appear).

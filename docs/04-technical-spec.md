@@ -13,7 +13,7 @@
 |---|---|---|---|
 | Language | **TypeScript** (strict) everywhere | One language across engine and dashboard. Shared types and zod schemas. Strong ecosystem for Solana RPC and web. | Python engine + TS UI (two type systems, duplicated schemas). Rust (slower iteration for MVP). |
 | Python | **Not in MVP runtime.** Optional for offline research notebooks in `research/` (Phase 25+). | Research convenience (pandas) without splitting the runtime. | Python services in the hot path. |
-| Runtime | **Node.js active LTS** (pin exact major in `.nvmrc` at Phase 00; expected Node 24.x) | Mature, good WebSocket/HTTP performance for this I/O-bound workload. | Bun/Deno (ecosystem risk for pg, testing). |
+| Runtime | **Node.js active LTS** (pinned in `.nvmrc`: Node 26.x since Phase 00). TypeScript scripts run with Node's built-in type stripping (no tsx). | Mature, good WebSocket/HTTP performance for this I/O-bound workload. | Bun/Deno (ecosystem risk for pg, testing). |
 | Package manager / monorepo | **pnpm workspaces** | Fast, strict dependency isolation, native workspaces. No extra build orchestrator needed at MVP size. | Turborepo/Nx (add later if build times hurt). |
 | Validation | **zod** | Runtime validation + inferred types. Used for provider payloads, config, API contracts, AI outputs. | io-ts, ajv (less ergonomic TS inference). |
 | Decimal math | **decimal.js** for prices/ratios. Native **bigint** for raw amounts. | Correct money math ([ADR-0014](32-architecture-decision-records.md#adr-0014-integer-base-units-and-decimal-math)). | Floats (forbidden). |
