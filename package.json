@@ -15,7 +15,8 @@
     "check:safety": "node scripts/check-safety.ts",
     "test:integration": "vitest run -c vitest.integration.config.ts",
     "dev:db": "docker compose up -d --wait postgres",
-    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm check:safety && pnpm test && pnpm test:integration"
+    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm check:safety && pnpm test && pnpm test:integration",
+    "prepare": "simple-git-hooks"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -23,9 +24,24 @@
     "dependency-cruiser": "18.9.1",
     "eslint": "10.17.0",
     "globals": "17.15.0",
+    "lint-staged": "17.7.0",
     "prettier": "3.10.3",
+    "simple-git-hooks": "2.14.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.76.0",
     "vitest": "5.1.2"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm exec lint-staged",
+    "pre-push": "pnpm typecheck && pnpm test"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,cjs,mjs}": [
+      "prettier --write",
+      "eslint --no-warn-ignored"
+    ],
+    "*.{json,yml,yaml}": [
+      "prettier --write"
+    ]
   }
 }
