@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+# never commit key material (docs/21 §2)
+*.keypair.json
+id.json
+**/wallet*.json
+.DS_Store

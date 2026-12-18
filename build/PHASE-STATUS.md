@@ -2,11 +2,11 @@
 
 The single source of truth for build progress. Update this file in the same commit that completes a phase.
 
-**Documentation stage:** COMPLETE (awaiting operator review and approval). **No phase may start until the operator approves the documentation.**
+**Documentation stage:** COMPLETE and approved by the operator (2026-12-18).
 
 | Phase | Title | Status | Completed (date) | Commit | Verification |
 |---|---|---|---|---|---|
-| 00 | Repository & development environment | NOT STARTED | | | |
+| 00 | Repository & development environment | IN PROGRESS | | | |
 | 01 | Core foundation | NOT STARTED | | | |
 | 02 | Database foundation | NOT STARTED | | | |
 | 03 | Provider verification & client foundation | NOT STARTED | | | |
