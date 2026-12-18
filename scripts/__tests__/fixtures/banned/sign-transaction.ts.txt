@@ -1,0 +1,1 @@
+const signed = await signTransaction([signer], tx);

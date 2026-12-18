@@ -11,7 +11,8 @@
     "typecheck": "tsc -p tsconfig.json",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "check:safety": "node scripts/check-safety.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
