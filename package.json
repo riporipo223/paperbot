@@ -12,7 +12,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint . && depcruise apps packages scripts --config .dependency-cruiser.cjs",
-    "check:safety": "node scripts/check-safety.ts"
+    "check:safety": "node scripts/check-safety.ts",
+    "test:integration": "vitest run -c vitest.integration.config.ts",
+    "dev:db": "docker compose up -d --wait postgres",
+    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm check:safety && pnpm test && pnpm test:integration"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

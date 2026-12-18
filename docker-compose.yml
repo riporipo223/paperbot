@@ -1,0 +1,20 @@
+# Local development database (docs/24 §3). Credentials here are for local use only.
+services:
+  postgres:
+    image: postgres:18.7
+    environment:
+      POSTGRES_USER: paperbot_owner
+      POSTGRES_PASSWORD: localdev
+      POSTGRES_DB: paperbot
+    ports:
+      - '5432:5432'
+    volumes:
+      # Postgres 18+ images keep versioned data under /var/lib/postgresql/<major>/docker.
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U paperbot_owner -d paperbot']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  pgdata: {}
