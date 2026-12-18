@@ -10,3 +10,4 @@ coverage/
 id.json
 **/wallet*.json
 .DS_Store
+.lint-probes/

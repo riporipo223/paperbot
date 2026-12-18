@@ -7,3 +7,4 @@ docs
 build
 *.md
 scripts/__tests__/fixtures
+.lint-probes
