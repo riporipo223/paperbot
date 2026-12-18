@@ -14,7 +14,7 @@
 | 1 | `pnpm install --frozen-lockfile && pnpm verify` exits 0 on a clean clone | **Pass** | Fresh `git clone` → install → verify: exit 0. 34 tests passed, 0 type errors, Prettier clean, ESLint clean, depcruise "no dependency violations (24 modules, 28 dependencies)", `check:safety passed`. |
 | 2 | Adding `Math.random()` to an engine file makes lint fail | **Pass** | Appended `export const x = Math.random();` to `apps/engine/src/main.ts` → `eslint` exit 1 (`no-restricted-properties`). Reverted. |
 | 3 | Adding `connection.sendTransaction(` under `apps/` makes `check:safety` fail | **Pass** | Appended to `apps/engine/src/main.ts` → exit 1 (`[send-transaction]`). Reverted. |
-| 4 | CI runs on push and passes | **Pending** | Workflow validated locally with `actionlint` (no findings). Result of the first GitHub run to be recorded after push. |
+| 4 | CI runs on push and passes | **Pass** | Commit `c65ecfe`: jobs `verify` and `secrets` both succeeded on GitHub Actions (PR #1). The first run (`65ad905`) failed only in `secrets`, from the gitleaks-action range bug (deviation 12). `actionlint` reports no findings. |
 | 5 | No application logic yet | **Pass** | Packages export only `VERSION`; engine `main.ts` exports only `VERSION`. |
 
 ## Tests added (all written before their implementation)

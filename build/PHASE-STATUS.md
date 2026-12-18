@@ -6,7 +6,7 @@ The single source of truth for build progress. Update this file in the same comm
 
 | Phase | Title | Status | Completed (date) | Commit | Verification |
 |---|---|---|---|---|---|
-| 00 | Repository & development environment | IN PROGRESS (awaiting first CI run) | | | [phase-00](verification/phase-00.md) |
+| 00 | Repository & development environment | DONE | 2026-12-18 | c65ecfe | [phase-00](verification/phase-00.md) |
 | 01 | Core foundation | NOT STARTED | | | |
 | 02 | Database foundation | NOT STARTED | | | |
 | 03 | Provider verification & client foundation | NOT STARTED | | | |
